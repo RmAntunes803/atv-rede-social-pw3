@@ -1,0 +1,240 @@
+/* ===== PALETA (para mudar as cores do site, edite só aqui) ===== */
+:root {
+  --fundo: #fafafa;
+  --superficie: #ffffff;
+  --borda: #ebebeb;
+  --texto: #1a1a1a;
+  --texto-suave: #8e8e8e;
+  --destaque: #1a1a1a;
+  --curtida: #e0245e;
+}
+
+/* ===== GERAL ===== */
+* {
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: "Segoe UI", sans-serif;
+  color: var(--texto);
+  background-color: var(--fundo);
+  line-height: 1.5;
+}
+a {
+  color: var(--texto);
+}
+.container {
+  margin-top: 28px;
+  max-width: 600px;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background-color: var(--superficie);
+  border-bottom: 1px solid var(--borda);
+}
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+.navbar .nav-link {
+  color: var(--texto-suave);
+}
+.navbar .nav-link:hover {
+  color: var(--texto);
+}
+
+/* ===== CARTÕES, BOTÕES E CAMPOS ===== */
+.cartao {
+  background-color: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.cartao-corpo {
+  padding: 16px;
+}
+.form-control {
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  box-shadow: none !important;
+}
+.form-control:focus {
+  border-color: var(--destaque);
+}
+label {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  margin-bottom: 4px;
+}
+.btn-minimal {
+  background-color: var(--destaque);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 20px;
+  font-weight: 500;
+}
+.btn-minimal:hover {
+  opacity: 0.85;
+  color: #fff;
+}
+.alert {
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+/* ===== LOGIN E CADASTRO ===== */
+.auth {
+  max-width: 400px;
+  margin: 60px auto 0 auto;
+}
+.auth h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.auth .btn-minimal {
+  width: 100%;
+}
+.auth small {
+  display: block;
+  text-align: center;
+  color: var(--texto-suave);
+  margin-top: 16px;
+}
+
+/* ===== FEED ===== */
+.post-topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+}
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--destaque);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.post-autor {
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.1;
+}
+.post-tempo {
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+}
+.foto-feed {
+  width: 100%;
+  max-height: 600px;
+  object-fit: cover;
+  display: block;
+}
+.post-acoes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px 0 16px;
+}
+.btn-icone {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--texto);
+  padding: 0;
+}
+.btn-icone.curtido {
+  color: var(--curtida);
+}
+.btn-excluir {
+  margin-left: auto;
+  background: none;
+  border: none;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+.btn-excluir:hover {
+  color: var(--texto);
+}
+.post-curtidas {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 4px 16px 0 16px;
+}
+.post-legenda {
+  padding: 4px 16px 16px 16px;
+  font-size: 0.95rem;
+}
+.vazio {
+  text-align: center;
+  color: var(--texto-suave);
+  padding: 30px 0;
+}
+
+/* ===== CHAT ===== */
+.chat {
+  height: 400px;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-color: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+}
+.msg {
+  max-width: 75%;
+  padding: 8px 14px;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  word-wrap: break-word;
+  background-color: #f0f0f0;
+  align-self: flex-start;
+}
+.msg .msg-nome {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--texto-suave);
+}
+/* Minhas mensagens ficam à direita */
+.msg.msg-eu {
+  background-color: var(--destaque);
+  color: #fff;
+  align-self: flex-end;
+}
+/* Aviso de entrada no chat */
+.msg-aviso {
+  align-self: center;
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+}
+.chat-envio {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.chat-envio .form-control {
+  margin-bottom: 0;
+}
+
+/* ===== RODAPÉ ===== */
+footer {
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+  padding: 30px 0;
+}

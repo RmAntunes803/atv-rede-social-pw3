@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<!-- PÁGINA DE LOGIN -->
+<div class="container auth">
+    <div class="cartao cartao-corpo">
+        <h2>Entrar</h2>
+        <!-- FORMULÁRIO -->
+        <form action="{{url_for('login')}}" method="POST">
+            <label>E-mail</label>
+            <input type="email" name="email" class="form-control" required>
+            <label>Senha</label>
+            <input type="password" name="senha" class="form-control" required>
+            <button type="submit" class="btn-minimal">Entrar</button>
+        </form>
+        <small>Não possui conta? <a href="{{url_for('cadastro')}}">Cadastre-se</a></small>
+    </div>
+</div>
+{% endblock content %}

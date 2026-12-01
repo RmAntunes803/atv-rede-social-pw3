@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container">
+    <div class="chat" id="chat">
+        <!-- aqui irão as mensagens -->
+    </div>
+    <div class="chat-envio">
+        <input type="text" id="msg" class="form-control" placeholder="Digite sua mensagem...">
+        <!-- botão -->
+        <button onclick="sendMsg()" class="btn-minimal">Enviar</button>
+    </div>
+</div>
+
+<!-- Importação do Javascript do SocketIO -->
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js" crossorigin="anonymous"></script>
+
+<!-- Script de chat -->
+<script>
+    const nickname = {{ nickname | tojson }};
+    const socket = io();
+    const chat = document.getElementById("chat");
+
+    // Ao conectar, avisa que entrou no chat
+    socket.on("connect", () => {
+        socket.emit("join", { nickname: nickname });
+    });
+
+    // Alguém entrou no chat
+    socket.on("join", data => {
+        const p = document.createElement("div");
+        p.className = "msg-aviso";
+        p.textContent = data.nickname + " entrou no chat";
+        chat.append(p);
+        chat.scrollTop = chat.scrollHeight;
+    });
+
+    // Mensagem recebida
+    socket.on("showmsg", data => {
+        const div = document.createElement("div");
+        // Se fui eu que enviei, o balão fica à direita
+        div.className = data.nickname === nickname ? "msg msg-eu" : "msg";
+        const nome = document.createElement("span");
+        nome.className = "msg-nome";
+        nome.textContent = data.nickname;
+        const texto = document.createElement("span");
+        texto.textContent = data.msg;
+        // O nome só aparece nas mensagens dos outros
+        if (data.nickname !== nickname) div.append(nome);
+        div.append(texto);
+        chat.append(div);
+        chat.scrollTop = chat.scrollHeight;
+    });
+
+    // Enviar mensagem
+    function sendMsg() {
+        const msgInput = document.getElementById("msg");
+        const sentMsg = msgInput.value;
+        if (!sentMsg.trim()) return;
+        socket.emit("msg", { msg: sentMsg, nickname: nickname });
+        msgInput.value = "";
+    }
+
+    // Enviar com a tecla Enter
+    document.getElementById("msg").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") sendMsg();
+    });
+</script>
+
+{% endblock content %}

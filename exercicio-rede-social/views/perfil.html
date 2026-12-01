@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Meu perfil · Conecta{% endblock %}
+{% block content %}
+<main class="page-shell profile-page">
+  <div class="page-heading"><div><span class="eyebrow">SUA CONTA</span><h1>Meu perfil</h1><p>Seu cantinho dentro da comunidade.</p></div></div>
+  <section class="panel profile-hero">
+    <div class="profile-cover"></div>
+    <div class="profile-main">
+      <div class="avatar avatar-xl">{{ usuario.nome[:1]|upper }}</div>
+      <div class="profile-identity"><h2>{{ usuario.nome }}</h2><p>{{ usuario.email }}</p><span class="member-tag">Membro Conecta</span></div>
+      <div class="profile-count"><strong>{{ posts|length }}</strong><span>publicações</span></div>
+    </div>
+  </section>
+  <div class="feed-label"><h2>Minhas publicações</h2><span>{{ posts|length }} no total</span></div>
+  {% if posts %}
+  <div class="profile-post-grid">
+    {% for post in posts %}
+    <article class="panel profile-post">
+      <img src="{{ url_for('static', filename='uploads/' + post.imagem) }}" alt="Publicação de {{ usuario.nome }}">
+      <div><p>{{ post.legenda or 'Sem legenda' }}</p><small>{{ post.data_post.strftime('%d/%m/%Y às %H:%M') }}</small></div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <section class="panel empty-state"><div class="empty-icon">＋</div><h3>Você ainda não publicou</h3><p>Quando você compartilhar uma foto, ela aparecerá aqui.</p><a class="btn btn-accent" href="{{ url_for('feed') }}">Ir para o feed</a></section>
+  {% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+
+    <!-- FORMULÁRIO DE NOVA POSTAGEM -->
+    <div class="cartao cartao-corpo">
+        <form action="{{url_for('upload')}}" method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" class="form-control" required>
+            <input type="text" name="legenda" class="form-control" placeholder="Escreva uma legenda...">
+            <button type="submit" class="btn-minimal">Publicar</button>
+        </form>
+    </div>
+
+    <!-- POSTS (do mais recente para o mais antigo) -->
+    {% for post in posts %}
+    <div class="cartao" id="post-{{ post.id }}">
+        <!-- Autor e tempo -->
+        <div class="post-topo">
+            <div class="avatar">{{ post.autor.nome[0]|upper }}</div>
+            <div>
+                <div class="post-autor">{{ post.autor.nome }}</div>
+                <div class="post-tempo" title="{{ post.data_post.strftime('%d/%m/%Y às %H:%M') }}">{{ post.data_post|tempo }}</div>
+            </div>
+        </div>
+
+        <!-- Imagem -->
+        <img src="{{ url_for('static', filename='uploads/' + post.imagem) }}" class="foto-feed">
+
+        <!-- Ações: curtir e excluir -->
+        <div class="post-acoes">
+            <form action="{{url_for('curtir', id=post.id)}}" method="POST">
+                <button type="submit" class="btn-icone {{ 'curtido' if post.id in curtidos }}">
+                    {{ '♥' if post.id in curtidos else '♡' }}
+                </button>
+            </form>
+            {% if post.usuario_id == session['user_id'] %}
+            <form action="{{url_for('deletar', id=post.id)}}" method="POST" class="ms-auto">
+                <button type="submit" class="btn-excluir">Excluir</button>
+            </form>
+            {% endif %}
+        </div>
+        <div class="post-curtidas">
+            {{ post.curtidas|length }} curtida{{ '' if post.curtidas|length == 1 else 's' }}
+        </div>
+
+        <!-- Legenda -->
+        <div class="post-legenda">
+            <strong>{{ post.autor.nome }}</strong> {{ post.legenda or '' }}
+        </div>
+    </div>
+    {% else %}
+    <p class="vazio">Nenhuma foto publicada ainda. Seja o primeiro!</p>
+    {% endfor %}
+</div>
+{% endblock content %}

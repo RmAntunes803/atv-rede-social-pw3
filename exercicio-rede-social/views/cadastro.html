@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<!-- PÁGINA DE CADASTRO -->
+<div class="container auth">
+    <div class="cartao cartao-corpo">
+        <h2>Criar conta</h2>
+        <!-- FORMULÁRIO -->
+        <form action="{{url_for('cadastro')}}" method="POST">
+            <label>Nome/Nickname</label>
+            <input type="text" name="nome" class="form-control" required>
+            <label>E-mail</label>
+            <input type="email" name="email" class="form-control" required>
+            <label>Senha</label>
+            <input type="password" name="senha" class="form-control" required>
+            <button type="submit" class="btn-minimal">Cadastrar</button>
+        </form>
+        <small>Já possui conta? <a href="{{url_for('login')}}">Faça login</a></small>
+    </div>
+</div>
+{% endblock content %}
